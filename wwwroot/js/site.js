@@ -88,7 +88,7 @@ $(document).on("click", ".btn-remove", function () {
          const unidad = $tr.data('unidad');
          console.log(id, nombre, cantidad, unidad, 'valores de ingrediente');
          if (id && nombre && !isNaN(cantidad) && unidad) {
-             items.push({ IngredientesModelId: id, Nombre: nombre, Cantidad: cantidad });
+             items.push({ IngredientesModelId: id, Nombre: nombre, Cantidad: cantidad, Unidad: unidad });
          }
      });
      console.log(items, 'items de ingredientes');
@@ -109,14 +109,14 @@ $(document).on("click", ".btn-remove", function () {
      let JSONreceta = JSON.stringify(recetasModel);
 
      console.log(recetasModel, JSONreceta, 'Receta a enviar');
-    
+
      $.ajax({
-         url: `/Recetas/AgregarReceta`,
+         url: `/api/RecetasApi`,
          type: 'POST',
          data: JSONreceta,
          headers: {
              'Content-Type': 'application/json'
-         },
+         },         
          success: function (result) {
              if (result.success) {
                  console.log(result, 'Receta creada exitosamente');
