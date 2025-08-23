@@ -1,7 +1,17 @@
+using Microsoft.EntityFrameworkCore;
+using AplicacionesWebControlDeRecetas.Data;
+
+
 var builder = WebApplication.CreateBuilder(args);
+var cn = builder.Configuration.GetConnectionString("cn")
+    ?? throw new InvalidOperationException("No existe la referencia a la conexion");
+
+builder.Services.AddDbContext<RecetasDbContext>(opciones => opciones.UseSqlServer(cn));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+// Add services to the container.
+
 
 var app = builder.Build();
 
