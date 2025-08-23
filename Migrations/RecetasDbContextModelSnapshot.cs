@@ -33,8 +33,8 @@ namespace AplicacionesWebControlDeRecetas.Migrations
                     b.Property<int>("Calorias")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("Cantidad")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("Create_At")
                         .HasColumnType("datetime2");
@@ -42,6 +42,9 @@ namespace AplicacionesWebControlDeRecetas.Migrations
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("RecetasModelId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Unidad")
                         .IsRequired()
@@ -54,6 +57,8 @@ namespace AplicacionesWebControlDeRecetas.Migrations
                         .HasColumnType("bit");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("RecetasModelId");
 
                     b.ToTable("Ingredientes");
                 });
@@ -77,9 +82,6 @@ namespace AplicacionesWebControlDeRecetas.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("IngredientesModelId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -95,20 +97,19 @@ namespace AplicacionesWebControlDeRecetas.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IngredientesModelId");
-
                     b.ToTable("Recetas");
+                });
+
+            modelBuilder.Entity("AplicacionesWebControlDeRecetas.Models.Entidades.IngredientesModel", b =>
+                {
+                    b.HasOne("AplicacionesWebControlDeRecetas.Models.Entidades.RecetasModel", null)
+                        .WithMany("Ingredientes")
+                        .HasForeignKey("RecetasModelId");
                 });
 
             modelBuilder.Entity("AplicacionesWebControlDeRecetas.Models.Entidades.RecetasModel", b =>
                 {
-                    b.HasOne("AplicacionesWebControlDeRecetas.Models.Entidades.IngredientesModel", "IngredientesModel")
-                        .WithMany()
-                        .HasForeignKey("IngredientesModelId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("IngredientesModel");
+                    b.Navigation("Ingredientes");
                 });
 #pragma warning restore 612, 618
         }

@@ -22,8 +22,7 @@ namespace AplicacionesWebControlDeRecetas.Controllers
         // GET: Recetas
         public async Task<IActionResult> Index()
         {
-            var recetasDbContext = _context.Recetas.Include(r => r.IngredientesModel);
-            return View(await recetasDbContext.ToListAsync());
+            return View(await _context.Recetas.ToListAsync());
         }
 
         // GET: Recetas/Details/5
@@ -35,7 +34,6 @@ namespace AplicacionesWebControlDeRecetas.Controllers
             }
 
             var recetasModel = await _context.Recetas
-                .Include(r => r.IngredientesModel)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (recetasModel == null)
             {
@@ -48,7 +46,6 @@ namespace AplicacionesWebControlDeRecetas.Controllers
         // GET: Recetas/Create
         public IActionResult Create()
         {
-            ViewData["IngredientesModelId"] = new SelectList(_context.Ingredientes, "Id", "Nombre");
             return View();
         }
 
@@ -57,7 +54,7 @@ namespace AplicacionesWebControlDeRecetas.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IngredientesModelId,Nombre,Descripcion,TiempoPreparacion,Dificultad,Id,Create_At,Update_At,isDelete")] RecetasModel recetasModel)
+        public async Task<IActionResult> Create([Bind("Nombre,Descripcion,TiempoPreparacion,Dificultad,Id,Create_At,Update_At,isDelete")] RecetasModel recetasModel)
         {
             if (ModelState.IsValid)
             {
@@ -65,7 +62,6 @@ namespace AplicacionesWebControlDeRecetas.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IngredientesModelId"] = new SelectList(_context.Ingredientes, "Id", "Nombre", recetasModel.IngredientesModelId);
             return View(recetasModel);
         }
 
@@ -82,7 +78,6 @@ namespace AplicacionesWebControlDeRecetas.Controllers
             {
                 return NotFound();
             }
-            ViewData["IngredientesModelId"] = new SelectList(_context.Ingredientes, "Id", "Nombre", recetasModel.IngredientesModelId);
             return View(recetasModel);
         }
 
@@ -91,7 +86,7 @@ namespace AplicacionesWebControlDeRecetas.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IngredientesModelId,Nombre,Descripcion,TiempoPreparacion,Dificultad,Id,Create_At,Update_At,isDelete")] RecetasModel recetasModel)
+        public async Task<IActionResult> Edit(int id, [Bind("Nombre,Descripcion,TiempoPreparacion,Dificultad,Id,Create_At,Update_At,isDelete")] RecetasModel recetasModel)
         {
             if (id != recetasModel.Id)
             {
@@ -118,7 +113,6 @@ namespace AplicacionesWebControlDeRecetas.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IngredientesModelId"] = new SelectList(_context.Ingredientes, "Id", "Nombre", recetasModel.IngredientesModelId);
             return View(recetasModel);
         }
 
@@ -131,7 +125,6 @@ namespace AplicacionesWebControlDeRecetas.Controllers
             }
 
             var recetasModel = await _context.Recetas
-                .Include(r => r.IngredientesModel)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (recetasModel == null)
             {

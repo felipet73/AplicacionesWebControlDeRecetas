@@ -1,8 +1,10 @@
 ﻿namespace AplicacionesWebControlDeRecetas.Models.Entidades
 {
     using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
     using AplicacionesWebControlDeRecetas.Models.Entidades.Base;
 
+    [Table("Ingredientes")]
     public class IngredientesModel:BaseModel
     {                
         [Required]
@@ -10,7 +12,7 @@
         public string Nombre { get; set; }
         [Required]
         [Display(Name = "Cantidad")]
-        public decimal Cantidad { get; set; }
+        public int Cantidad { get; set; }
         [Required]
         [Display(Name = "Unidad")]
         public string Unidad { get; set; }

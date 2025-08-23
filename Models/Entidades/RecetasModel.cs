@@ -6,11 +6,7 @@
 
     [Table("Recetas")]
     public class RecetasModel : BaseModel
-    {
-        [Required]
-        public int IngredientesModelId { get; set; }
-        public IngredientesModel IngredientesModel { get; set; }
-
+    {       
         [Required]
         public string Nombre { get; set; }
 
@@ -25,5 +21,12 @@
         [Required]
         [Display(Name = "Dificultad")]
         public string Dificultad { get; set; }
+
+        public ICollection<IngredientesModel> Ingredientes { get; set; }
+
+        public RecetasModel()
+        {
+            Ingredientes = new List<IngredientesModel>();
+        }
     }
 }
