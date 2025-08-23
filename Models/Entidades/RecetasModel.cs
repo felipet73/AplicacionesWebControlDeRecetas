@@ -15,7 +15,7 @@
         public string Descripcion { get; set; }
 
         [Required]
-        [Display(Name = "Tipo de Preparacion ")]
+        [Display(Name = "Tiempo de Preparacion (horas)")]
         public int TiempoPreparacion { get; set; } 
 
         [Required]

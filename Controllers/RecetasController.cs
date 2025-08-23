@@ -49,20 +49,52 @@ namespace AplicacionesWebControlDeRecetas.Controllers
             return View();
         }
 
-        // POST: Recetas/Create
+        // POST: Recetas/AgregarReceta
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Nombre,Descripcion,TiempoPreparacion,Dificultad,Id,Create_At,Update_At,isDelete")] RecetasModel recetasModel)
+        public async Task<JsonResult> AgregarReceta(RecetasModel recetasModel)
         {
-            if (ModelState.IsValid)
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            try
             {
+                if (recetasModel == null)
+                    return Json(new { success = false, message = "Receta no puede ser nula." });
+                if (recetasModel.Nombre == null || recetasModel.Nombre.Trim() == "")
+                    return Json(new { success = false, message = "El nombre de la receta es obligatorio." });
+                if (recetasModel.Descripcion == null || recetasModel.Descripcion.Trim() == "")
+                    return Json(new { success = false, message = "La descripción de la receta es obligatoria." });
+                if (recetasModel.TiempoPreparacion <= 0)
+                    return Json(new { success = false, message = "El tiempo de preparación debe ser mayor a cero." });
+                if (recetasModel.Dificultad == null || recetasModel.Dificultad.Trim() == "")
+                    return Json(new { success = false, message = "La dificultad de la receta es obligatoria." });
+                if (recetasModel.Ingredientes == null || recetasModel.Ingredientes.Count == 0)
+                    return Json(new { success = false, message = "Debe agregar al menos un ingrediente a la receta." });
+
+                recetasModel.Create_At = DateTime.Now;
+                recetasModel.Update_At = DateTime.Now;
+
+                //recorre los ingredientes y restar cantidad utilizada
+                foreach (var ingrediente in recetasModel.Ingredientes)
+                {
+                    _context.Ingredientes.Find(ingrediente.Id)!.Cantidad -= ingrediente.Cantidad;
+                    if (_context.Ingredientes.Find(ingrediente.Id)!.Cantidad < 0)
+                    {
+                        return Json(new { success = false, message = $"La cantidad del ingrediente {ingrediente.Nombre} no puede ser negativa." });
+                    }
+                    _context.Ingredientes.Update(_context.Ingredientes.Find(ingrediente.Id)!);
+                    _context.SaveChanges();
+                }
+
                 _context.Add(recetasModel);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                _context.SaveChanges();
+                await transaction.CommitAsync();
+                return Json(new { success = true, message = "Receta ingresada correctamente", Data = recetasModel });
             }
-            return View(recetasModel);
+            catch (Exception ex) {
+                await transaction.RollbackAsync();
+                return Json(new { success = false, message = "Error al guardar transaccion" });                
+            }                     
         }
 
         // GET: Recetas/Edit/5

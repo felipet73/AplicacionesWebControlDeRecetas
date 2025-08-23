@@ -25,6 +25,14 @@ namespace AplicacionesWebControlDeRecetas.Controllers
             return View(await _context.Ingredientes.ToListAsync());
         }
 
+        
+        public JsonResult ListaIngredientes()
+        {
+            return Json(_context.Ingredientes.ToList());
+        }
+
+
+
         // GET: Ingredientes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
