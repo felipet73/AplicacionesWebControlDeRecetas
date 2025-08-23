@@ -54,8 +54,11 @@ namespace AplicacionesWebControlDeRecetas.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Nombre,Cantidad,Unidad,Calorias,Id,Create_At,Update_At,isDelete")] IngredientesModel ingredientesModel)
+        public async Task<IActionResult> Create([Bind("Nombre,Cantidad,Unidad,Calorias,Id,isDelete")] IngredientesModel ingredientesModel)
         {
+            ingredientesModel.Create_At = DateTime.Now;
+            ingredientesModel.Update_At = DateTime.Now;
+
             if (ModelState.IsValid)
             {
                 _context.Add(ingredientesModel);
